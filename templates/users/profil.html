@@ -1,0 +1,63 @@
+{% extends 'base.html' %} {# Vérifie que ton fichier de base s'appelle bien base.html #}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <!-- Colonne Info Utilisateur -->
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    {% if user.photo_profil %}
+                        <img src="{{ user.photo_profil.url }}" class="rounded-circle img-thumbnail" style="width: 150px;">
+                    {% else %}
+                        <div class="bg-secondary rounded-circle mx-auto d-flex align-items-center justify-content-center" style="width: 150px; height: 150px;">
+                            <span class="text-white">Pas de photo</span>
+                        </div>
+                    {% endif %}
+                    <h3 class="mt-3">{{ user.username }}</h3>
+                    <p class="text-muted">{{ user.email }}</p>
+                    <p>{{ user.bio|default:"Aucune biographie." }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Colonne Listes (Favoris et Préférences) -->
+        <div class="col-md-8">
+            <!-- Préférences de genres -->
+            <div class="card mb-4 shadow-sm">
+                <div class="card-header bg-dark text-white">Mes Genres Préférés</div>
+                <div class="card-body">
+                    {% for genre in preferences %}
+                        <span class="badge bg-primary">{{ genre.nom }}</span>
+                    {% empty %}
+                        <p class="text-muted small">Aucun genre sélectionné.</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Liste des favoris -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">Mes Films Favoris</div>
+                <div class="card-body">
+                    <div class="row">
+                        {% for film in favoris %}
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title">{{ film.titre }}</h6>
+                                    <p class="small text-muted">{{ film.pays }} - {{ film.annee_sortie }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <div class="col-12">
+                            <p class="text-center py-4">Vous n'avez pas encore de favoris.</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

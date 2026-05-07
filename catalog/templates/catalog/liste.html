@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+
+    {% if suggestions %}
+    <div class="mb-5 pb-4">
+        <div class="d-flex align-items-center mb-4">
+            <h3 class="fw-bold text-dark m-0">
+    <i class="fas fa-sparkles text-primary me-2"></i>Suggestions pour vous
+</h3>
+            <hr class="flex-grow-1 ms-4 opacity-10">
+        </div>
+        
+        <div class="row g-4">
+            {% for s in suggestions %}
+            <div class="col-lg-4">
+                <div class="card h-100 border-0 shadow-sm rounded-4 bg-primary text-white overflow-hidden position-relative suggestion-card">
+                    <img src="{{ s.image_url|default:'https://via.placeholder.com/300x450' }}" 
+                         class="card-img-top opacity-50" alt="{{ s.titre }}" style="height: 200px; object-fit: cover;">
+                    <div class="card-img-overlay d-flex flex-column justify-content-end p-4">
+                        <h5 class="fw-bold mb-1">{{ s.titre }}</h5>
+                        <p class="small mb-3 opacity-75">{{ s.genres.all|join:", " }}</p>
+                        <a href="{% url 'detail_film' s.id %}" class="btn btn-light btn-sm rounded-pill fw-bold w-50">Voir</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h2 class="fw-bold text-dark mb-1">Catalogue Global</h2>
+            <p class="text-muted small mb-0">Découvrez tous nos titres disponibles</p>
+        </div>
+        <span class="badge bg-white text-primary border border-primary rounded-pill px-3 py-2">
+            {{ contenus.count }} titres
+        </span>
+    </div>
+    
+    <div class="row g-4"> 
+        {% for c in contenus %}
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+                
+                <div class="position-relative">
+                    <img src="{{ c.image_url|default:'https://via.placeholder.com/300x450?text=Pas+d+Image' }}" 
+                         class="card-img-top" alt="{{ c.titre }}" style="height: 320px; object-fit: cover;">
+                    
+                    <div class="position-absolute top-0 start-0 m-3">
+                        <span class="badge {% if c.type == 'FILM' %}bg-primary{% else %}bg-dark{% endif %} shadow-sm px-3 py-2">
+                            {{ c.get_type_display }}
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h5 class="card-title fw-bold text-dark mb-0 text-truncate" style="max-width: 70%;">
+                            {{ c.titre }}
+                        </h5>
+                        
+                        {% if user.is_authenticated %}
+                            {% with user_favs=user.favoris.all %}
+                            <a href="{% url 'ajouter_favori' c.id %}" 
+                               class="text-decoration-none {% if c in user_favs %}text-danger{% else %}text-muted{% endif %}">
+                                <i class="{% if c in user_favs %}fas{% else %}far{% endif %} fa-heart fa-lg"></i>
+                                <span class="small fw-bold ms-1 text-dark">{{ c.total_likes }}</span>
+                            </a>
+                            {% endwith %}
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <span class="text-warning me-1"><i class="fas fa-star"></i></span>
+                        {% if c.get_note_moyenne %}
+                            <span class="fw-bold text-dark">{{ c.get_note_moyenne }}</span>
+                            <span class="text-muted small">/5</span>
+                        {% else %}
+                            <span class="text-muted small italic">Nouveau</span>
+                        {% endif %}
+                    </div>
+                    
+                    <p class="card-text text-muted small mb-0">
+                        {{ c.synopsis|truncatechars:90|default:"Découvrez les détails de ce titre." }}
+                    </p>
+                </div>
+                
+                <div class="card-footer bg-white border-0 p-4 pt-0">
+                    <a href="{% url 'detail_film' c.id %}" class="btn btn-outline-primary w-100 rounded-pill fw-bold">
+                        Détails & Critiques
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <div class="py-5">
+                <i class="fas fa-clapperboard fa-4x text-light mb-4"></i>
+                <h4 class="text-muted">Le catalogue est vide pour le moment</h4>
+                <p class="text-muted small">Revenez bientôt pour de nouvelles découvertes.</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    .card {
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.08) !important;
+    }
+    .btn-outline-primary {
+        border-width: 2px;
+    }
+    .suggestion-card {
+        background: linear-gradient(45deg, #0d6efd, #003d99);
+        transition: 0.3s;
+    }
+    .suggestion-card:hover {
+        transform: scale(1.02);
+    }
+    .suggestion-card img {
+        filter: grayscale(20%) brightness(40%);
+    }
+</style>
+{% endblock %}

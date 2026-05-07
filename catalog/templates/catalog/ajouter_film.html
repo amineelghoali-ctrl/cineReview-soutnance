@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-primary text-white p-4 text-center">
+                    <h2 class="fw-bold mb-0"><i class="fas fa-plus-circle me-2"></i>Ajouter un Contenu</h2>
+                </div>
+                <div class="card-body p-5 bg-white">
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <div class="row g-4">
+                            {% for field in form %}
+                            <div class="col-md-{% if field.name == 'synopsis' %}12{% else %}6{% endif %}">
+                                <label class="form-label fw-bold text-dark">{{ field.label }}</label>
+                                {{ field }}
+                                {% if field.help_text %}
+                                    <small class="text-muted d-block mt-1">{{ field.help_text }}</small>
+                                {% endif %}
+                                {% for error in field.errors %}
+                                    <div class="text-danger small">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mt-5 d-flex gap-3">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 fw-bold w-100">
+                                Enregistrer le contenu
+                            </button>
+                            <a href="{% url 'liste_films' %}" class="btn btn-outline-secondary btn-lg rounded-pill px-4">
+                                Annuler
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Correction du bug de style précédent */
+    input, select, textarea {
+        display: block; 
+        width: 100%; 
+        padding: 0.75rem 1rem;
+        background-color: #f8f9fa; 
+        border: 1px solid #e9ecef;
+        border-radius: 12px;
+        margin-bottom: 15px;
+    }
+    input:focus, select:focus, textarea:focus {
+        background-color: #fff; 
+        border-color: #0d6efd; 
+        outline: none;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.1);
+    }
+</style>
+{% endblock %}

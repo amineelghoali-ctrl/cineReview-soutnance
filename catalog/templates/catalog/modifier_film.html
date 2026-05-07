@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-dark text-white p-4 text-center">
+                    <h2 class="fw-bold mb-0"><i class="fas fa-edit me-2"></i>Modifier : {{ film.titre }}</h2>
+                </div>
+                <div class="card-body p-5 bg-white">
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="row g-4">
+                            {% for field in form %}
+                            <div class="col-md-{% if field.name == 'synopsis' %}12{% else %}6{% endif %}">
+                                <label class="form-label fw-bold text-dark">{{ field.label }}</label>
+                                {{ field }}
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <div class="mt-5 d-flex gap-3">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 fw-bold w-100">
+                                Enregistrer les modifications
+                            </button>
+                            <a href="{% url 'detail_film' film.id %}" class="btn btn-outline-secondary btn-lg rounded-pill px-4">
+                                Annuler
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    input, select, textarea {
+        display: block; width: 100%; padding: 0.75rem 1rem;
+        background-color: #f8f9fa; border: 1px solid #e9ecef;
+        border-radius: 12px; margin-bottom: 15px;
+    }
+</style>
+{% endblock %}
