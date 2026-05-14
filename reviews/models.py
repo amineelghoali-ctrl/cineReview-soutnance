@@ -19,7 +19,7 @@ class Review(models.Model):
         default='VU'
     )
 
-    # Système de Likes
+    
     likes = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name='reviews_aimes', blank=True)
 
     def total_likes(self):

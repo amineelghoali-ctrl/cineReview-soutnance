@@ -8,11 +8,11 @@ class Utilisateur(AbstractUser):
     date_naissance = models.DateField(null=True, blank=True)
     est_critique_expert = models.BooleanField(default=False)
     
-    # Gestion des listes (Cahier des charges 1.2)
+    
     favoris = models.ManyToManyField(Contenu, related_name='favoris_utilisateurs', blank=True)
     historique = models.ManyToManyField(Contenu, related_name='historique_utilisateurs', blank=True)
     
-    # Préférences (Cahier des charges 1.3)
+    
     preferences_genres = models.ManyToManyField(Genre, related_name='preferes_par', blank=True)
 
     def __str__(self):

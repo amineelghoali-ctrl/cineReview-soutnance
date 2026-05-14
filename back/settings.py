@@ -1,18 +1,18 @@
 import os
 from pathlib import Path
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# SECURITY WARNING: keep the secret key used in production secret!
+
 SECRET_KEY = 'django-insecure-=h8h991-cd@c537lq98fr&zf90m*&+ds8&*xf_!7-b1=(#mgm2'
 
-# SECURITY WARNING: don't run with debug turned on in production!
+
 DEBUG = True
 
 ALLOWED_HOSTS = []
 
-# Application definition
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -20,7 +20,6 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    # Tes applications
     'catalog',
     'reviews',
     'users',
@@ -56,7 +55,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'back.wsgi.application'
 
-# Database
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
@@ -68,7 +67,7 @@ DATABASES = {
     }
 }
 
-# Password validation
+
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',},
@@ -76,30 +75,30 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',},
 ]
 
-# Internationalization
-LANGUAGE_CODE = 'fr-fr' # Changé en français
-TIME_ZONE = 'Africa/Casablanca' # Optionnel : Ajusté pour ton fuseau horaire
+
+LANGUAGE_CODE = 'fr-fr' 
+TIME_ZONE = 'Africa/Casablanca' 
 USE_I18N = True
 USE_TZ = True
 
-# Static files (CSS, JavaScript, Images)
+
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 
-# Configuration des Médias (Pour les images des films)
+
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
-# Modèle Utilisateur Personnalisé
+
 AUTH_USER_MODEL = 'users.Utilisateur'
 
-# --- LOGIQUE DE CONNEXION / DÉCONNEXION ---
+
 LOGIN_REDIRECT_URL = 'liste_films'
 LOGOUT_REDIRECT_URL = 'liste_films'
 LOGIN_URL = 'login'
 
-# --- SÉCURITÉ DES SESSIONS (Pour éviter les mélanges d'utilisateurs) ---
-SESSION_EXPIRE_AT_BROWSER_CLOSE = True  # Déconnecte si on ferme le navigateur
-SESSION_COOKIE_AGE = 3600  # Session d'une heure (en secondes)
+
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True  
+SESSION_COOKIE_AGE = 3600  
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

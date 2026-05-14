@@ -7,7 +7,7 @@ from reviews.models import Review
 from reviews.forms import ReviewForm
 
 def liste_contenus(request):
-    """Vue principale avec tri par note et suggestions personnalisées."""
+    
     contenus = Contenu.objects.all().annotate(
         moyenne=Avg('reviews__note')
     ).order_by('-moyenne', '-date_ajout')
@@ -28,7 +28,7 @@ def liste_contenus(request):
     })
 
 def detail_film(request, film_id):
-    """Vue détails avec recommandations de films similaires et tri des critiques."""
+    
     film = get_object_or_404(Contenu, id=film_id)
     reviews = film.reviews.annotate(nb_likes=Count('likes')).order_by('-nb_likes', '-date')
     recommandations = Contenu.objects.filter(genres__in=film.genres.all()).exclude(id=film.id).distinct()[:3]
@@ -76,7 +76,7 @@ def ajouter_film(request):
         form = ContenuForm()
     return render(request, 'catalog/ajouter_film.html', {'form': form})
 
-# --- NOUVELLE VUE : MODIFIER UN FILM ---
+
 @user_passes_test(lambda u: u.is_staff)
 def modifier_film(request, film_id):
     film = get_object_or_404(Contenu, id=film_id)
@@ -100,5 +100,5 @@ def supprimer_film(request, film_id):
     if request.method == 'POST':
         film.delete()
         return redirect('liste_films')
-    # Si on arrive en GET, on peut afficher une page de confirmation (optionnel)
+    
     return render(request, 'catalog/supprimer_confirm.html', {'film': film})

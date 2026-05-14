@@ -22,13 +22,9 @@ class Contenu(models.Model):
     image_url = models.URLField(max_length=500, blank=True, null=True)
     date_ajout = models.DateTimeField(auto_now_add=True)
 
-    # --- MÉTHODE SIMPLIFIÉE ET ROBUSTE ---
+    
     def total_likes(self):
-        """
-        Compte le nombre total de favoris pour ce film.
-        Utilise 'utilisateurs_favoris' qui doit être le related_name 
-        défini dans ton modèle Utilisateur.
-        """
+        
         if hasattr(self, 'utilisateurs_favoris'):
             return self.utilisateurs_favoris.count()
         return 0
